@@ -7,7 +7,7 @@ const now=()=>new Date(Date.now()+23400000).toISOString().slice(0,16);
 $('commonDate').value=now();
 function make(key){
  if(frames[key])return frames[key];
- const f=document.createElement('iframe');f.title=names[key];f.hidden=true;f.src='./'+key+'.html';
+ const f=document.createElement('iframe');f.title=names[key];f.hidden=true;f.src='./wheel-v2-'+key+'.html';
  const promise=new Promise((resolve,reject)=>{let timeout=setTimeout(()=>reject(Error(names[key]+' ဖွင့်မရပါ')),45000);
  f.addEventListener('load',()=>{clearTimeout(timeout);try{if(!f.contentWindow.RahuBridge)throw Error(names[key]+' တွက်ချက်စနစ် မရပါ');resolve(f.contentWindow.RahuBridge);}catch(e){reject(e);}}, {once:true});});
  // Avoid unhandled rejection until a caller awaits this frame.
@@ -87,7 +87,7 @@ async function offline(){
 $('offlineBtn').onclick=offline;
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  navigator.serviceWorker.register('./sw.js').catch(()=>{});
- if('caches' in window)caches.open('rahu-fast-v1').then(c=>c.match('./offline-ready')).then(r=>{if(r)$('cacheStatus').textContent='Offline အသင့်';}).catch(()=>{});
+ if('caches' in window)caches.open('rahu-fast-v2').then(c=>c.match('./offline-ready')).then(r=>{if(r)$('cacheStatus').textContent='Offline အသင့်';}).catch(()=>{});
 }
 show(location.hash.slice(1)||'dwi');
 })();
